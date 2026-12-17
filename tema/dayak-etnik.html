@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dayak Etnik undangan</title>
+<meta name="claude:search" content="Contoh tema undangan pernikahan digital Dayak Etnik: sampul dengan nama tamu, hitung mundur, kutipan, profil mempelai, jadwal prosesi adat dan resepsi dengan peta, galeri, RSVP lewat WhatsApp, amplop digital dan musik latar. Latar hitam dengan ornamen bergaya Dayak berwarna merah, kuning dan putih serta pita pola segitiga. Mirip undangan online bertema adat Kalimantan.">
+<link rel="icon" href="../logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141010;--deep:#1f1614;--red:#c0281f;--yel:#f2b705;--ink:#f6ede4;--soft:#cbb9a8;--card:#231a17}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;text-align:center}
+body.locked{overflow:hidden;height:100vh}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0 0 .4em;color:var(--yel)}
+h2{font-size:clamp(28px,6vw,40px)}
+p{margin:0 auto 1em;max-width:58ch}
+.script{font-family:"Cinzel Decorative",Cinzel,serif;font-weight:700;color:var(--ink);line-height:1.05}
+.band{padding:clamp(56px,9vw,96px) max(6vw,18px);position:relative}
+.band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Crect width='48' height='16' fill='%23141010'/%3E%3Cpath d='M0 16L12 2L24 16z' fill='%23c0281f'/%3E%3Cpath d='M24 16L36 2L48 16z' fill='%23f2b705'/%3E%3Cpath d='M8 16L12 10L16 16zM32 16L36 10L40 16z' fill='%23fff'/%3E%3C/svg%3E") repeat-x}
+.alt{background:var(--deep)}
+.wine{background:var(--red);color:#fff}.wine h2{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:6px;border:0;background:var(--yel);color:#141010;font:700 15px "Plus Jakarta Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn.line{background:transparent;border:2px solid var(--yel);color:var(--yel)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.small{font-size:14px;color:var(--soft)}
+.flor{display:block;margin:0 auto 18px;width:min(280px,76%)}
+
+#cover{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 35%,#3a1a14,#141010 70%);display:grid;place-items:center;padding:24px;transition:transform .9s cubic-bezier(.7,0,.3,1)}
+#cover::before,#cover::after{content:"";position:absolute;left:0;right:0;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Crect width='48' height='16' fill='%23141010'/%3E%3Cpath d='M0 16L12 2L24 16z' fill='%23c0281f'/%3E%3Cpath d='M24 16L36 2L48 16z' fill='%23f2b705'/%3E%3Cpath d='M8 16L12 10L16 16zM32 16L36 10L40 16z' fill='%23fff'/%3E%3C/svg%3E") repeat-x}
+#cover::before{top:0;transform:scaleY(-1)}#cover::after{bottom:0}
+#cover.open{transform:translateY(-102%)}
+.frame{width:min(420px,100%);padding:34px 22px 30px;position:relative;background:linear-gradient(#f2b705,#c0281f);clip-path:polygon(50% 0,100% 8%,100% 92%,50% 100%,0 92%,0 8%)}
+.frame>*{position:relative}.frame::before{content:"";position:absolute;inset:3px;background:#141010;clip-path:polygon(50% 0,100% 8%,100% 92%,50% 100%,0 92%,0 8%)}
+.frame .names{font-size:clamp(34px,10vw,46px);margin:6px 0}
+.guest{margin:20px 0 18px}
+.guest b{display:block;font:700 20px Cinzel,serif;color:var(--yel);margin-top:4px}
+
+.hero{min-height:100svh;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3a1a14,#141010 72%)}
+.hero .names{font-size:clamp(42px,11vw,76px);margin:8px 0}
+.date{font:700 19px Cinzel,serif;color:var(--yel);letter-spacing:.02em}
+.count{display:flex;gap:10px;justify-content:center;margin:26px 0;flex-wrap:wrap}
+.count div{background:var(--red);color:#fff;width:76px;padding:10px 0;clip-path:polygon(50% 0,100% 18%,100% 82%,50% 100%,0 82%,0 18%)}
+.count b{display:block;font:700 26px Cinzel,serif}
+.count span{font-size:13px}
+
+.ayat p{font:500 19px/1.6 Cinzel,serif}
+
+.couple{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:center;max-width:900px;margin:32px auto 0}
+.amp{font-size:56px;color:var(--yel)}
+.person .ph{width:170px;height:210px;margin:0 auto 16px;background:linear-gradient(160deg,#3a1a14,#141010);border:2px solid var(--yel);clip-path:polygon(50% 0,100% 14%,100% 86%,50% 100%,0 86%,0 14%);display:grid;place-items:center;font:700 54px "Cinzel Decorative",serif;color:var(--red)}
+.person h3{font-size:22px}
+.person p{font-size:15px;color:var(--soft)}
+.person a{color:var(--yel);font-weight:600;font-size:14px}
+@media(max-width:640px){.couple{grid-template-columns:minmax(0,1fr)}}
+
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;max-width:900px;margin:32px auto 0}
+.ev{background:var(--card);border-top:6px solid var(--red);border-bottom:6px solid var(--yel);padding:30px 24px}
+.ev h3{font-size:26px}
+.ev .day{font:700 17px Cinzel,serif;color:var(--ink)}
+.ev .time{display:inline-block;background:var(--red);color:#fff;padding:4px 14px;font-weight:700;margin:10px 0 14px}
+.ev address{font-style:normal;color:var(--soft);margin-bottom:18px}
+
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:900px;margin:28px auto 0}
+.gal div{aspect-ratio:3/4;display:grid;place-items:end center;padding:12px;font-size:13px;color:#fff;border:1px solid #f2b70555}
+.gal div:nth-child(1){background:linear-gradient(160deg,#5a2318,#141010)}
+.gal div:nth-child(2){background:linear-gradient(160deg,#c0281f,#3a1a14);grid-row:span 2;aspect-ratio:auto}
+.gal div:nth-child(3){background:linear-gradient(160deg,#8a6a10,#141010)}
+.gal div:nth-child(4){background:linear-gradient(160deg,#3a1a14,#c0281f)}
+.gal div:nth-child(5){background:linear-gradient(160deg,#f2b705,#5a2318)}
+
+form{max-width:520px;margin:28px auto 0;display:grid;gap:14px;text-align:left;background:#141010;padding:clamp(20px,4vw,32px);color:var(--ink);border:2px solid var(--yel)}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,select,textarea{font:16px "Plus Jakarta Sans",sans-serif;padding:12px 14px;min-height:48px;border-radius:6px;border:1.5px solid #4a3a33;background:#231a17;color:var(--ink);width:100%}
+textarea{min-height:96px;resize:vertical}
+.att{display:flex;gap:10px;flex-wrap:wrap}
+.att label{display:flex;align-items:center;gap:8px;border:1.5px solid #4a3a33;border-radius:6px;padding:0 14px;min-height:48px;font-weight:600;cursor:pointer;flex:1}
+.att input{width:20px;min-height:0;accent-color:var(--yel)}
+.err{color:var(--yel);font-size:14px;font-weight:600;margin:0;min-height:1em}
+.wishes{max-width:520px;margin:20px auto 0;text-align:left;display:grid;gap:10px}
+.wish{background:#0000002e;padding:14px 16px}
+.wish b{color:#fff}.wish span{font-size:13px;opacity:.85;margin-left:6px}
+.wish p{margin:4px 0 0}
+
+.gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;max-width:760px;margin:28px auto 0}
+.card{padding:24px;text-align:left;color:#fff;position:relative;overflow:hidden;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;border-left:8px solid var(--yel)}
+.card .bank{font:700 20px "Plus Jakarta Sans",sans-serif}
+.card .no{font:700 23px Cinzel,serif;letter-spacing:.04em;margin:14px 0 2px}
+.card button{align-self:flex-start;margin-top:12px;min-height:44px;padding:0 18px;border-radius:6px;border:0;background:var(--yel);color:#141010;font:700 14px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+
+footer{background:#0b0808;color:var(--soft);font-size:14px;padding:28px 18px}
+footer a{color:var(--yel)}
+#music{position:fixed;right:16px;bottom:16px;z-index:15;width:52px;height:52px;border-radius:50%;border:2px solid var(--yel);background:var(--red);color:#fff;display:none;place-items:center;box-shadow:0 10px 24px #0006;cursor:pointer}
+#music svg{width:24px;height:24px}
+#music.on svg{animation:spin 4s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+</style>
+</head>
+<body class="locked">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="kait"><path d="M0 0C14-4 26-16 26-32C26-46 14-52 6-46C0-41 4-32 11-34C16-36 15-42 11-42" stroke="#f2b705" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M14 -6C34-6 50-18 52-38C54-54 42-62 33-56C26-51 30-41 38-43" stroke="#c0281f" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M30 2C52 4 74-4 84-22C90-34 84-44 75-42C68-40 68-32 74-31" stroke="#f6ede4" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+    <g id="spray">
+      <g transform="translate(105 70)"><use href="#kait"/><use href="#kait" transform="scale(-1 1)"/>
+        <path d="M0-30L14 0L0 30L-14 0z" fill="#c0281f" stroke="#f2b705" stroke-width="3"/><circle r="5" fill="#f2b705"/>
+        <path d="M-90 8H-20M20 8H90" stroke="#f2b705" stroke-width="2"/><circle cx="-94" cy="8" r="4" fill="#c0281f"/><circle cx="94" cy="8" r="4" fill="#c0281f"/></g>
+    </g>
+  </defs>
+</svg>
+
+<div id="cover" role="dialog" aria-label="Sampul undangan">
+  <div class="frame">
+    <svg class="flor" viewBox="0 0 210 110" aria-hidden="true"><use href="#spray"/></svg>
+    <div class="small">The wedding of</div>
+    <div class="script names" id="cNames"></div>
+    <div class="date" id="cDate"></div>
+    <div class="guest"><span class="small">Kepada Yth. Bapak/Ibu/Saudara/i</span><b id="guest">Tamu Undangan</b></div>
+    <button class="btn" id="open" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v12H3zM3 7l9 7 9-7"/></svg>
+      Buka undangan
+    </button>
+  </div>
+</div>
+
+<main>
+  <section class="hero band">
+    <div>
+      <svg class="flor" viewBox="0 0 210 110" aria-hidden="true"><use href="#spray"/></svg>
+      <div class="small">Kami yang berbahagia</div>
+      <h1 class="script names" id="hNames"></h1>
+      <div class="date" id="hDate"></div>
+      <div class="count" id="count"></div>
+      <a class="btn line" id="cal" href="#">Simpan ke kalender</a>
+    </div>
+  </section>
+
+  <section class="band ayat alt">
+    <p id="ayat"></p>
+    <div class="small" id="ayatSrc"></div>
+  </section>
+
+  <section class="band">
+    <h2>Mempelai</h2>
+    <p class="small">Dengan penuh sukacita dan rasa syukur kepada Tuhan Yang Maha Esa, kami bermaksud menyelenggarakan pernikahan putra-putri kami.</p>
+    <div class="couple" id="couple"></div>
+  </section>
+
+  <section class="band alt">
+    <h2>Rangkaian acara</h2>
+    <div class="events" id="events"></div>
+  </section>
+
+  <section class="band">
+    <h2>Galeri</h2>
+    <div class="gal"><div>Foto 1</div><div>Foto 2</div><div>Foto 3</div><div>Foto 4</div><div>Foto 5</div></div>
+    <p class="small" style="margin-top:14px">Kotak di atas diganti foto prewedding pemesan.</p>
+  </section>
+
+  <section class="band wine" id="rsvp">
+    <h2>Konfirmasi kehadiran</h2>
+    <p>Mohon kabari kami apakah Anda dapat hadir, dan tuliskan doa untuk kami.</p>
+    <form id="form" novalidate>
+      <label>Nama<input id="rNama" name="nama" autocomplete="name"></label>
+      <div><div style="font-weight:600;font-size:14px;margin-bottom:6px">Kehadiran</div>
+        <div class="att"><label><input type="radio" name="hadir" id="rYa" value="Hadir" checked>Hadir</label><label><input type="radio" name="hadir" id="rTidak" value="Tidak hadir">Tidak hadir</label></div></div>
+      <label>Jumlah tamu<select id="rJumlah" name="jumlah"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <label>Ucapan dan doa<textarea id="rUcapan" name="ucapan"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Kirim konfirmasi</button>
+    </form>
+    <div class="wishes" id="wishes"></div>
+  </section>
+
+  <section class="band alt">
+    <h2>Amplop digital</h2>
+    <p>Doa restu Anda adalah hadiah terindah. Bila ingin memberi tanda kasih, dapat melalui:</p>
+    <div class="gifts" id="gifts"></div>
+  </section>
+
+  <section class="band">
+    <svg class="flor" viewBox="0 0 210 110" aria-hidden="true"><use href="#spray"/></svg>
+    <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+    <div class="small">Kami yang berbahagia</div>
+    <div class="script names" id="fNames" style="font-size:40px;margin-top:6px"></div>
+  </section>
+</main>
+
+<footer>
+  <div>Contoh undangan dengan data fiktif.</div>
+  <div>Undangan digital oleh <b>RCA Productions</b> · <a id="rca" href="#">pesan lewat WhatsApp</a> · IG <a href="https://www.instagram.com/rcaproductions/">@rcaproductions</a></div>
+</footer>
+
+<button id="music" type="button" aria-label="Putar atau hentikan musik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+
+<script>
+{
+/* ===== DATA UNDANGAN: ubah per pemesan ===== */
+const D = {
+  pria:   {panggil:"Damar", nama:"Damar Anyau, S.Hut.", ortu:"Putra kedua dari Bapak Lukas & Ibu Ningsih", ig:"damaranyau"},
+  wanita: {panggil:"Lestari", nama:"Lestari Ingan, S.Kep.", ortu:"Putri pertama dari Bapak Yohanes & Ibu Maria", ig:"lestariingan"},
+  urutan: "wanita",                       // siapa disebut duluan: "wanita" atau "pria"
+  tanggal: "2027-06-26T09:00:00+08:00",   // waktu mulai acara pertama (WITA = +08:00)
+  zona: "WITA",
+  acara: [
+    {judul:"Prosesi adat", hari:"Sabtu, 26 Juni 2027", jam:"09.00 – 11.00 WITA", tempat:"Rumah Lamin Contoh", alamat:"Jl. Contoh No. 1, Loa Kulu, Kutai Kartanegara"},
+    {judul:"Resepsi", hari:"Sabtu, 26 Juni 2027", jam:"12.00 – 15.00 WITA", tempat:"Gedung Serbaguna Melati", alamat:"Jl. Contoh No. 2, Loa Kulu, Kutai Kartanegara"}
+  ],
+  ayat: "Cinta bukan hanya saling memandang, tetapi bersama-sama memandang ke arah yang sama.",
+  ayatSumber: "Antoine de Saint-Exupéry",
+  waMempelai: "6285159088053",           // RSVP dikirim ke nomor ini
+  amplop: [
+    {bank:"BCA", no:"1234567890", an:"Lestari Ingan", warna:"linear-gradient(135deg,#c0281f,#5a2318)"},
+    {bank:"DANA", no:"081234567890", an:"Damar Anyau", warna:"linear-gradient(135deg,#3a1a14,#141010)"}
+  ],
+  musik: ""                               // isi URL file mp3 bila ada; kosong = melodi bawaan
+};
+const RCA_WA = "6285159088053";
+/* ===== akhir data ===== */
+
+const $ = i => document.getElementById(i);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pair = D.urutan === "pria" ? [D.pria, D.wanita] : [D.wanita, D.pria];
+const names = pair[0].panggil + " & " + pair[1].panggil;
+const start = new Date(D.tanggal);
+const dShort = D.acara[0].hari;
+
+["cNames","hNames","fNames"].forEach(i => $(i).textContent = names);
+$("cDate").textContent = dShort; $("hDate").textContent = dShort;
+$("ayat").textContent = "“" + D.ayat + "”"; $("ayatSrc").textContent = D.ayatSumber;
+
+/* nama tamu: ?to=Budi+Santoso atau #Budi-Santoso */
+const q = new URLSearchParams(location.search).get("to");
+const h = decodeURIComponent(location.hash.slice(1)).replace(/-/g, " ").trim();
+const guest = (q || h || "").trim();
+if (guest) { $("guest").textContent = guest; $("rNama").value = guest; }
+
+$("couple").innerHTML = pair.map((p, i) => `<div class="person"><div class="ph">${esc(p.panggil[0])}</div><h3>${esc(p.nama)}</h3><p>${esc(p.ortu)}</p>${p.ig ? `<a href="https://www.instagram.com/${esc(p.ig)}/">@${esc(p.ig)}</a>` : ""}</div>${i === 0 ? '<div class="script amp">&amp;</div>' : ""}`).join("");
+
+$("events").innerHTML = D.acara.map(a => `<div class="ev"><h3>${esc(a.judul)}</h3><div class="day">${esc(a.hari)}</div><div class="time">${esc(a.jam)}</div><address><b>${esc(a.tempat)}</b><br>${esc(a.alamat)}</address><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.tempat + ", " + a.alamat)}">Buka peta</a></div>`).join("");
+
+$("gifts").innerHTML = D.amplop.map((g, i) => `<div class="card" style="background:${g.warna}"><div class="bank">${esc(g.bank)}</div><div><div class="no">${esc(g.no)}</div><div>a.n. ${esc(g.an)}</div></div><button type="button" data-i="${i}">Salin nomor</button></div>`).join("");
+$("gifts").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  try { await navigator.clipboard.writeText(D.amplop[b.dataset.i].no); b.textContent = "Tersalin"; }
+  catch { b.textContent = D.amplop[b.dataset.i].no; }
+  setTimeout(() => b.textContent = "Salin nomor", 2000);
+});
+
+/* kalender */
+const fmt = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+$("cal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Pernikahan " + names) + "&dates=" + fmt(start) + "/" + fmt(new Date(start.getTime() + 6 * 36e5)) + "&location=" + encodeURIComponent(D.acara[0].tempat + ", " + D.acara[0].alamat);
+
+/* hitung mundur */
+const tick = () => {
+  let ms = Math.max(0, start - Date.now());
+  const u = [["hari", 864e5], ["jam", 36e5], ["menit", 6e4], ["detik", 1e3]].map(([l, v]) => { const n = Math.floor(ms / v); ms -= n * v; return [l, n]; });
+  $("count").innerHTML = u.map(([l, n]) => `<div><b>${String(n).padStart(2, "0")}</b><span>${l}</span></div>`).join("");
+};
+tick(); setInterval(tick, 1000);
+
+/* musik */
+let ctx, timer, audio, playing = false;
+const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46, 523.25, 659.25, 783.99, 1046.5, 987.77, 783.99, 659.25, 587.33];
+const pluck = (f, t) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + 1.6); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 1.7); };
+const play = () => {
+  try {
+    if (D.musik) { audio = audio || Object.assign(new Audio(D.musik), {loop: true}); audio.play().catch(() => {}); }
+    else { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); let i = 0; const step = () => { pluck(notes[i % notes.length], ctx.currentTime + .05); if (i % 4 === 0) pluck(notes[i % notes.length] / 2, ctx.currentTime + .05); i++; }; step(); timer = setInterval(step, 450); }
+    playing = true; $("music").classList.add("on");
+  } catch {}
+};
+const stop = () => { clearInterval(timer); if (audio) audio.pause(); playing = false; $("music").classList.remove("on"); };
+$("music").addEventListener("click", () => playing ? stop() : play());
+
+$("open").addEventListener("click", () => {
+  $("cover").classList.add("open"); document.body.classList.remove("locked");
+  $("music").style.display = "grid"; play();
+});
+
+/* RSVP */
+const KEY = "rsvp-dayak-" + names;
+let wishes = []; try { wishes = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
+const drawW = () => $("wishes").innerHTML = wishes.map(w => `<div class="wish"><b>${esc(w.n)}</b><span>${esc(w.h)}</span><p>${esc(w.u)}</p></div>`).join("");
+drawW();
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const n = $("rNama").value.trim(), u = $("rUcapan").value.trim(), hd = $("rYa").checked ? "Hadir" : "Tidak hadir";
+  if (!n) { $("err").textContent = "Mohon isi nama Anda."; return; }
+  $("err").textContent = "";
+  if (u) { wishes.unshift({n, h: hd, u}); try { localStorage.setItem(KEY, JSON.stringify(wishes.slice(0, 50))); } catch {} drawW(); }
+  const msg = `Konfirmasi undangan ${names}\n\nNama: ${n}\nKehadiran: ${hd}${hd === "Hadir" ? "\nJumlah: " + $("rJumlah").value + " orang" : ""}\nUcapan: ${u || "-"}`;
+  const a = document.createElement("a"); a.href = "https://wa.me/" + D.waMempelai + "?text=" + encodeURIComponent(msg); a.target = "_blank"; a.rel = "noopener"; a.click();
+  $("rUcapan").value = "";
+});
+$("rca").href = "https://wa.me/" + RCA_WA + "?text=" + encodeURIComponent("Halo RCA Productions, saya mau pesan undangan digital seperti tema Dayak Etnik.");
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
