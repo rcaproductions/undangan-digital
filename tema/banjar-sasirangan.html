@@ -97,7 +97,10 @@ footer a{color:var(--yel)}
 #music svg{width:24px;height:24px}
 #music.on svg{animation:spin 4s linear infinite}
 @keyframes spin{to{rotate:360deg}}
+:root{--nb:#fff;--nt:#0f4d32;--na:#0f4d32;--nat:#f2c230}
+
 </style>
+<link rel="stylesheet" href="undangan.css">
 </head>
 <body class="locked">
 
@@ -136,7 +139,7 @@ footer a{color:var(--yel)}
 </div>
 
 <main>
-  <section class="hero band">
+  <section class="hero band" id="home">
     <div>
       <svg class="flor" viewBox="0 0 210 106" aria-hidden="true"><use href="#spray"/></svg>
       <div class="small">Kami yang berbahagia</div>
@@ -152,21 +155,21 @@ footer a{color:var(--yel)}
     <div class="small" id="ayatSrc"></div>
   </section>
 
-  <section class="band">
+  <section class="band" id="profil">
     <h2>Mempelai</h2>
     <p class="small">Dengan memohon rahmat dan rida Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami.</p>
     <div class="couple" id="couple"></div>
   </section>
 
-  <section class="band alt">
+  <section class="band alt" id="acara">
     <h2>Rangkaian acara</h2>
     <div class="events" id="events"></div>
   </section>
 
-  <section class="band">
+  <section class="band" id="galeri">
     <h2>Galeri</h2>
-    <div class="gal"><div>Foto 1</div><div>Foto 2</div><div>Foto 3</div><div>Foto 4</div><div>Foto 5</div></div>
-    <p class="small" style="margin-top:14px">Kotak di atas diganti foto prewedding pemesan.</p>
+    <div class="gal" id="gal"><div>Foto 1</div><div>Foto 2</div><div>Foto 3</div><div>Foto 4</div><div>Foto 5</div></div>
+    <p class="small" id="galNote" style="margin-top:14px">Kotak di atas diganti foto prewedding pemesan.</p>
   </section>
 
   <section class="band wine" id="rsvp">
@@ -206,9 +209,10 @@ footer a{color:var(--yel)}
 <button id="music" type="button" aria-label="Putar atau hentikan musik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg></button>
 
 <script>
-{
 /* ===== DATA UNDANGAN: ubah per pemesan ===== */
-const D = {
+window.D = {
+  id: "banjar-sasirangan-demo",                 // kode unik undangan (untuk ucapan di Google Sheets)
+  tema: "Banjar Sasirangan",
   pria:   {panggil:"Rahmat", nama:"Muhammad Rahmat, S.E.", ortu:"Putra pertama dari Bapak H. Syahrani & Ibu Hj. Rusmini", ig:"rahmatsyah"},
   wanita: {panggil:"Aulia", nama:"Aulia Rahmah, S.Pd.", ortu:"Putri kedua dari Bapak Arbain & Ibu Norhayati", ig:"auliarahmah"},
   urutan: "wanita",                       // siapa disebut duluan: "wanita" atau "pria"
@@ -225,89 +229,17 @@ const D = {
     {bank:"BCA", no:"1234567890", an:"Aulia Rahmah", warna:"linear-gradient(135deg,#0f4d32,#1d6b47)"},
     {bank:"DANA", no:"081234567890", an:"Muhammad Rahmat", warna:"linear-gradient(135deg,#8a6a10,#4e6b5c)"}
   ],
-  musik: ""                               // isi URL file mp3 bila ada; kosong = melodi bawaan
+  musik: "",                              // isi URL file mp3 bila ada; kosong = melodi bawaan
+  foto: {                                 // isi path foto (mis. "foto/nadia-raka/sampul.jpg"); kosong = tanpa foto
+    sampul: "", wanita: "", pria: "",
+    galeri: []                            // daftar foto galeri
+  },
+  sheet: "",                              // URL Google Apps Script untuk ucapan bersama; kosong = ucapan hanya di HP tamu
+  rsvpWa: false                           // true = konfirmasi juga dikirim ke WA mempelai walau Sheets aktif
 };
-const RCA_WA = "6285159088053";
 /* ===== akhir data ===== */
-
-const $ = i => document.getElementById(i);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const pair = D.urutan === "pria" ? [D.pria, D.wanita] : [D.wanita, D.pria];
-const names = pair[0].panggil + " & " + pair[1].panggil;
-const start = new Date(D.tanggal);
-const dShort = D.acara[0].hari;
-
-["cNames","hNames","fNames"].forEach(i => $(i).textContent = names);
-$("cDate").textContent = dShort; $("hDate").textContent = dShort;
-$("ayat").textContent = "“" + D.ayat + "”"; $("ayatSrc").textContent = D.ayatSumber;
-
-/* nama tamu: ?to=Budi+Santoso atau #Budi-Santoso */
-const q = new URLSearchParams(location.search).get("to");
-const h = decodeURIComponent(location.hash.slice(1)).replace(/-/g, " ").trim();
-const guest = (q || h || "").trim();
-if (guest) { $("guest").textContent = guest; $("rNama").value = guest; }
-
-$("couple").innerHTML = pair.map((p, i) => `<div class="person"><div class="ph">${esc(p.panggil[0])}</div><h3>${esc(p.nama)}</h3><p>${esc(p.ortu)}</p>${p.ig ? `<a href="https://www.instagram.com/${esc(p.ig)}/">@${esc(p.ig)}</a>` : ""}</div>${i === 0 ? '<div class="script amp">&amp;</div>' : ""}`).join("");
-
-$("events").innerHTML = D.acara.map(a => `<div class="ev"><h3>${esc(a.judul)}</h3><div class="day">${esc(a.hari)}</div><div class="time">${esc(a.jam)}</div><address><b>${esc(a.tempat)}</b><br>${esc(a.alamat)}</address><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.tempat + ", " + a.alamat)}">Buka peta</a></div>`).join("");
-
-$("gifts").innerHTML = D.amplop.map((g, i) => `<div class="card" style="background:${g.warna}"><div class="bank">${esc(g.bank)}</div><div><div class="no">${esc(g.no)}</div><div>a.n. ${esc(g.an)}</div></div><button type="button" data-i="${i}">Salin nomor</button></div>`).join("");
-$("gifts").addEventListener("click", async e => {
-  const b = e.target.closest("button"); if (!b) return;
-  try { await navigator.clipboard.writeText(D.amplop[b.dataset.i].no); b.textContent = "Tersalin"; }
-  catch { b.textContent = D.amplop[b.dataset.i].no; }
-  setTimeout(() => b.textContent = "Salin nomor", 2000);
-});
-
-/* kalender */
-const fmt = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
-$("cal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Pernikahan " + names) + "&dates=" + fmt(start) + "/" + fmt(new Date(start.getTime() + 6 * 36e5)) + "&location=" + encodeURIComponent(D.acara[0].tempat + ", " + D.acara[0].alamat);
-
-/* hitung mundur */
-const tick = () => {
-  let ms = Math.max(0, start - Date.now());
-  const u = [["hari", 864e5], ["jam", 36e5], ["menit", 6e4], ["detik", 1e3]].map(([l, v]) => { const n = Math.floor(ms / v); ms -= n * v; return [l, n]; });
-  $("count").innerHTML = u.map(([l, n]) => `<div><b>${String(n).padStart(2, "0")}</b><span>${l}</span></div>`).join("");
-};
-tick(); setInterval(tick, 1000);
-
-/* musik */
-let ctx, timer, audio, playing = false;
-const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46, 523.25, 659.25, 783.99, 1046.5, 987.77, 783.99, 659.25, 587.33];
-const pluck = (f, t) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + 1.6); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 1.7); };
-const play = () => {
-  try {
-    if (D.musik) { audio = audio || Object.assign(new Audio(D.musik), {loop: true}); audio.play().catch(() => {}); }
-    else { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); let i = 0; const step = () => { pluck(notes[i % notes.length], ctx.currentTime + .05); if (i % 4 === 0) pluck(notes[i % notes.length] / 2, ctx.currentTime + .05); i++; }; step(); timer = setInterval(step, 450); }
-    playing = true; $("music").classList.add("on");
-  } catch {}
-};
-const stop = () => { clearInterval(timer); if (audio) audio.pause(); playing = false; $("music").classList.remove("on"); };
-$("music").addEventListener("click", () => playing ? stop() : play());
-
-$("open").addEventListener("click", () => {
-  $("cover").classList.add("open"); document.body.classList.remove("locked");
-  $("music").style.display = "grid"; play();
-});
-
-/* RSVP */
-const KEY = "rsvp-banjar-" + names;
-let wishes = []; try { wishes = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
-const drawW = () => $("wishes").innerHTML = wishes.map(w => `<div class="wish"><b>${esc(w.n)}</b><span>${esc(w.h)}</span><p>${esc(w.u)}</p></div>`).join("");
-drawW();
-$("form").addEventListener("submit", e => {
-  e.preventDefault();
-  const n = $("rNama").value.trim(), u = $("rUcapan").value.trim(), hd = $("rYa").checked ? "Hadir" : "Tidak hadir";
-  if (!n) { $("err").textContent = "Mohon isi nama Anda."; return; }
-  $("err").textContent = "";
-  if (u) { wishes.unshift({n, h: hd, u}); try { localStorage.setItem(KEY, JSON.stringify(wishes.slice(0, 50))); } catch {} drawW(); }
-  const msg = `Konfirmasi undangan ${names}\n\nNama: ${n}\nKehadiran: ${hd}${hd === "Hadir" ? "\nJumlah: " + $("rJumlah").value + " orang" : ""}\nUcapan: ${u || "-"}`;
-  const a = document.createElement("a"); a.href = "https://wa.me/" + D.waMempelai + "?text=" + encodeURIComponent(msg); a.target = "_blank"; a.rel = "noopener"; a.click();
-  $("rUcapan").value = "";
-});
-$("rca").href = "https://wa.me/" + RCA_WA + "?text=" + encodeURIComponent("Halo RCA Productions, saya mau pesan undangan digital seperti tema Banjar Sasirangan.");
-}
 </script>
+<script src="undangan.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

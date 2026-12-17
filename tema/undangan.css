@@ -1,0 +1,31 @@
+/* Gaya bersama semua tema undangan RCA Productions.
+   Tiap tema mengatur warna lewat --nb, --nt, --na, --nat. */
+#bnav{position:fixed;left:50%;bottom:10px;translate:-50% 0;z-index:14;display:none;grid-template-columns:repeat(5,minmax(0,1fr));width:min(460px,calc(100% - 20px));background:var(--nb);color:var(--nt);border-radius:18px;padding:5px;box-shadow:0 12px 30px #0003}
+body.opened #bnav{display:grid}
+#bnav button{display:grid;justify-items:center;gap:2px;min-height:52px;padding:6px 2px;border:0;border-radius:13px;background:none;color:inherit;font:600 12px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
+#bnav svg{width:21px;height:21px}
+#bnav button.on{background:var(--na);color:var(--nat)}
+body.opened #music{bottom:86px}
+body.opened footer{padding-bottom:96px}
+html{scroll-padding-top:12px}
+
+html.js .rv{opacity:0;translate:0 26px;transition:opacity .7s ease,translate .7s ease}
+html.js .rv.in{opacity:1;translate:0}
+@media(prefers-reduced-motion:reduce){html.js .rv{opacity:1;translate:none;transition:none}}
+
+#cover.has-photo{background:linear-gradient(#0000 30%,#000a),var(--cover-img) center/cover no-repeat}
+.person .ph.photo{padding:0;overflow:hidden}
+.person .ph.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.gal.photos button{padding:0;border:0;overflow:hidden;cursor:zoom-in;background:#0002}
+.gal.photos img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .4s}
+.gal.photos button:hover img{scale:1.04}
+#lb{position:fixed;inset:0;z-index:30;background:#000e;display:none;place-items:center;padding:16px}
+#lb.on{display:grid}
+#lb img{max-width:100%;max-height:88vh;border-radius:8px}
+#lbX{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#111;font-size:28px;line-height:1;cursor:pointer}
+.wcount{font-weight:700;font-size:14px;opacity:.85}
+.wishes{max-height:440px;overflow-y:auto}
+.gal.photos button{aspect-ratio:3/4;border-radius:inherit}
+.gal.photos button:nth-child(5n+2){grid-row:span 2;aspect-ratio:auto}
+.err.ok{color:inherit}
+@media(max-width:400px){.count{gap:7px}.count div{width:66px}}
