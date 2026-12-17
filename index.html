@@ -51,7 +51,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 
 /* phone mockup */
-.stage{position:relative;display:grid;place-items:center;min-height:520px}
+.hstage{position:relative;display:grid;place-items:center;min-height:520px}
 .halo{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#4f74ff 0,#1238ff 70%)}
 .phone{position:relative;width:260px;aspect-ratio:9/19;border-radius:38px;background:#050b24;padding:11px;box-shadow:0 30px 60px #0007,inset 0 0 0 2px #1a2560}
 .screen{height:100%;border-radius:28px;overflow:hidden;background:linear-gradient(#ffffff,#eaf0ff);color:#1238ff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;position:relative}
@@ -80,18 +80,34 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
 .tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;font:600 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
-.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:20px}
-.t{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.prev{aspect-ratio:4/5;display:grid;place-items:center;text-align:center;padding:18px;position:relative}
-.prev i{font:italic 600 26px "Playfair Display",serif;font-style:italic;display:block}
-.prev small{font-size:13px;opacity:.85}
-.prev .tag{position:absolute;top:10px;left:10px;background:#0006;color:#fff;font-size:13px;border-radius:8px;padding:2px 8px}
-.t .meta{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.t .meta b{font-size:16px}.t .meta span{color:var(--soft);font-size:14px}
-.t .demo{display:grid;place-items:center;text-decoration:none;margin-bottom:8px;background:var(--wine);color:#fff}
-.t .pick{margin:0 16px 16px;min-height:44px;border-radius:12px;border:2px solid var(--wine);background:transparent;color:inherit;font:600 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}
-:root[data-theme=dark] .t .pick{border-color:var(--gold)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .t .pick{border-color:var(--gold)}}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:36px 20px}
+.t{display:flex;flex-direction:column;align-items:center;text-align:center}
+.stage{width:100%;aspect-ratio:16/9;border-radius:6px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:3%;padding:4% 0;background-image:radial-gradient(#ffffff14 1px,transparent 1.4px),radial-gradient(circle at 30% 20%,#ffffff26,transparent 60%);background-size:6px 6px,100% 100%}
+.mp{height:74%;aspect-ratio:9/19;background:#111;border-radius:12%/6%;padding:2.2%;box-shadow:0 12px 22px #0005;flex:none}
+.mp.big{height:84%;margin-bottom:2%}
+.sc{height:100%;border-radius:10%/5%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%;padding:10% 8%}
+.sc i{font:italic 600 clamp(9px,1.1vw,13px)/1.1 "Playfair Display",serif}
+.sc .ln{height:3px;border-radius:2px;background:currentColor;opacity:.45;width:80%}
+.sc .ln.s{width:50%}
+.sc .ring{width:46%;aspect-ratio:1;border-radius:50%;border:2px solid currentColor;opacity:.75}
+.sc .arch{width:62%;aspect-ratio:3/4;border-radius:50% 50% 8% 8%;border:2px solid currentColor;opacity:.6}
+.sc .cd{display:flex;gap:6%;width:90%}.sc .cd b{flex:1;aspect-ratio:1;border-radius:20%;background:currentColor;opacity:.35}
+.lap{width:56%;align-self:center;flex:none;display:flex;flex-direction:column;align-items:center}
+.lap .scr{width:100%;aspect-ratio:16/10;background:#111;border-radius:6px 6px 0 0;padding:2%}
+.lap .sc{border-radius:3px;flex-direction:row;gap:8%}
+.lap .base{width:116%;height:7px;background:linear-gradient(#d7d7d7,#9a9a9a);border-radius:0 0 8px 8px}
+.play{width:16%;aspect-ratio:1;border-radius:50%;background:#fffd;display:grid;place-items:center;flex:none}
+.play::after{content:"";border:solid transparent;border-width:7px 0 7px 11px;border-left-color:#222;margin-left:3px}
+.pc{width:27%;aspect-ratio:4/5;border-radius:4px;box-shadow:0 12px 22px #0005;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%;padding:4%;flex:none;margin-bottom:2%}
+.pc:first-child{rotate:-6deg}.pc:last-child{rotate:5deg;aspect-ratio:9/16;width:22%}
+.t h3{font:500 18px "Plus Jakarta Sans",sans-serif;margin:16px 0 4px}
+.t .kind{color:var(--soft);font-size:14px}
+.t .acts{display:flex;gap:18px;justify-content:center;margin-top:6px;flex-wrap:wrap}
+.t .acts a,.t .acts button{min-height:44px;display:inline-flex;align-items:center;background:none;border:0;padding:0;color:var(--wine);font:700 15px "Plus Jakarta Sans",sans-serif;text-decoration:none;cursor:pointer;border-bottom:2px solid transparent}
+.t .acts a:hover,.t .acts button:hover{text-decoration:underline;text-underline-offset:4px}
+.t .acts .soon{color:var(--soft);font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+:root[data-theme=dark] .t .acts a,:root[data-theme=dark] .t .acts button{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .t .acts a,:root:not([data-theme=light]) .t .acts button{color:var(--gold)}}
 
 /* price */
 .price{background:var(--wine);color:#fff}
@@ -174,7 +190,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div><b>1×24 jam</b><span>pengerjaan</span></div>
       </div>
     </div>
-    <div class="stage" aria-hidden="true">
+    <div class="hstage" aria-hidden="true">
       <div class="halo"></div>
       <svg class="floral" style="left:6%;bottom:8%" viewBox="0 0 120 120"><path d="M20 110C40 80 60 60 100 40" stroke="#5ce1ff" stroke-width="3" fill="none"/><ellipse cx="55" cy="72" rx="14" ry="7" fill="#9feaff" transform="rotate(-40 55 72)"/><ellipse cx="78" cy="55" rx="14" ry="7" fill="#9feaff" transform="rotate(-30 78 55)"/><circle cx="100" cy="40" r="12" fill="#eaf0ff"/><circle cx="100" cy="40" r="5" fill="#5ce1ff"/></svg>
       <div class="phone">
@@ -290,19 +306,19 @@ const feats = [
   ["Amplop digital","Nomor rekening dan e-wallet dengan tombol salin.","M5 12h30v18H5zM5 12l15 10 15-10"]
 ];
 
-const themes = [
-  ["Mawar Senja","Website","linear-gradient(160deg,#f6dfe2,#e8a6b1)","#5b1a2e"],
-  ["Jawa Klasik","Website","linear-gradient(160deg,#3b2414,#7a5230)","#f1d9a7"],
-  ["Putih Melati","Website","linear-gradient(160deg,#ffffff,#eef0ea)","#3a4a3a"],
-  ["Biru Laut","Website","linear-gradient(160deg,#0f3b5c,#2f7fa8)","#ffffff"],
-  ["Kartun Lucu","Website","linear-gradient(160deg,#ffe8a8,#ffb38a)","#6a2b1a"],
-  ["Emas Malam","Website","linear-gradient(160deg,#1c1420,#3d2a3e)","#e6c27e"],
-  ["Sinematik","Video","linear-gradient(160deg,#111,#4a2a32)","#f3d9de"],
-  ["Bunga Bergerak","Video","linear-gradient(160deg,#fbeef0,#c97b84)","#5b1a2e"],
-  ["Story Instagram","Video","linear-gradient(160deg,#ff9a8b,#ff6a88)","#ffffff"],
-  ["Minimalis","Gambar","linear-gradient(160deg,#fafafa,#e5e5e5)","#222"],
-  ["Batik Modern","Gambar","linear-gradient(160deg,#5b1a2e,#2a0d17)","#d4a14a"],
-  ["Tropis","Gambar","linear-gradient(160deg,#e9f5e1,#8cc084)","#1f3d23"]
+const themes = [   // [nama, jenis, warna undangan, warna tulisan, warna latar katalog]
+  ["Mawar Senja","Website","linear-gradient(160deg,#f6dfe2,#e8a6b1)","#5b1a2e","#b9868d"],
+  ["Jawa Klasik","Website","linear-gradient(160deg,#3b2414,#7a5230)","#f1d9a7","#6b5240"],
+  ["Putih Melati","Website","linear-gradient(160deg,#ffffff,#eef0ea)","#3a4a3a","#a9b3a0"],
+  ["Biru Laut","Website","linear-gradient(160deg,#0f3b5c,#2f7fa8)","#ffffff","#5d7f99"],
+  ["Kartun Lucu","Website","linear-gradient(160deg,#ffe8a8,#ffb38a)","#6a2b1a","#d9a77c"],
+  ["Emas Malam","Website","linear-gradient(160deg,#1c1420,#3d2a3e)","#e6c27e","#4a3a4c"],
+  ["Sinematik","Video","linear-gradient(160deg,#111,#4a2a32)","#f3d9de","#6e5a5e"],
+  ["Bunga Bergerak","Video","linear-gradient(160deg,#fbeef0,#c97b84)","#5b1a2e","#b97f87"],
+  ["Story Instagram","Video","linear-gradient(160deg,#ff9a8b,#ff6a88)","#ffffff","#c9727f"],
+  ["Minimalis","Gambar","linear-gradient(160deg,#fafafa,#e5e5e5)","#222","#b8b8b8"],
+  ["Batik Modern","Gambar","linear-gradient(160deg,#5b1a2e,#2a0d17)","#d4a14a","#7a3f4f"],
+  ["Tropis","Gambar","linear-gradient(160deg,#e9f5e1,#8cc084)","#1f3d23","#86a37c"]
 ];
 
 const plans = [
@@ -336,10 +352,18 @@ const wa = msg => "https://wa.me/" + WA + (msg ? "?text=" + encodeURIComponent(m
 
 $("feats").innerHTML = feats.map(([t,d,p]) => `<div class="f"><svg viewBox="0 0 40 40" fill="none" stroke="#1238ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg><h3>${t}</h3><p>${d}</p></div>`).join("");
 
+const phone = (bg, c, kind, big) => `<div class="mp${big ? " big" : ""}"><div class="sc" style="background:${bg};color:${c}">${
+  kind === 1 ? '<div class="ln s"></div><i>Nadia &amp; Raka</i><div class="arch"></div><div class="ln s"></div>'
+  : kind === 0 ? '<div class="ring"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div>'
+  : '<div class="ln s"></div><div class="cd"><b></b><b></b><b></b></div><div class="ln"></div><div class="ln s"></div>'}</div></div>`;
+const mock = (j, bg, c) => j === "Website" ? phone(bg, c, 0) + phone(bg, c, 1, true) + phone(bg, c, 2)
+  : j === "Video" ? `<div class="lap"><div class="scr"><div class="sc" style="background:${bg};color:${c}"><i>Nadia &amp; Raka</i><span class="play"></span></div></div><div class="base"></div></div>` + phone(bg, c, 1)
+  : `<div class="pc" style="background:${bg};color:${c}"><div class="ln s"></div><i style="font:italic 600 13px 'Playfair Display',serif">Nadia &amp; Raka</i><div class="ln"></div></div><div class="pc" style="background:${bg};color:${c}"><div class="ring"></div><div class="ln s"></div></div>`;
 const drawThemes = f => {
-  $("themes").innerHTML = themes.filter(t => f === "semua" || t[1] === f).map(([n,j,bg,c]) =>
-    `<div class="t"><div class="prev" style="background:${bg};color:${c}"><span class="tag">${j}</span><div><small>The wedding of</small><i>Nadia &amp; Raka</i><small>20 · 06 · 2027</small></div></div>
-     <div class="meta"><b>${n}</b><span>${j}</span></div>${DEMO[n] ? `<a class="pick demo" href="${DEMO[n]}">Lihat demo</a>` : ""}<button type="button" class="pick" data-n="${n}" data-j="${j}">Pilih tema ini</button></div>`).join("");
+  $("themes").innerHTML = themes.filter(t => f === "semua" || t[1] === f).map(([n,j,bg,c,st]) =>
+    `<div class="t"><div class="stage" style="background-color:${st}" aria-hidden="true">${mock(j, bg, c)}</div>
+     <h3>${n}</h3><span class="kind">Undangan ${j.toLowerCase()}</span>
+     <div class="acts">${DEMO[n] ? `<a href="${DEMO[n]}">Lihat demo</a>` : '<span class="soon">Demo segera hadir</span>'}<button type="button" class="pick" data-n="${n}" data-j="${j}">Pilih tema</button></div></div>`).join("");
 };
 drawThemes("semua");
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
