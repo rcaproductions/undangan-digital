@@ -4,7 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RCA Productions undangan digital</title>
-<meta name="claude:search" content="Website toko undangan pernikahan digital RCA Productions: katalog tema undangan website dan video, daftar harga paket, cara pesan, FAQ, dan formulir pesanan yang menyusun pesan WhatsApp. Tampilan anggun biru elektrik dan putih dengan aksen biru muda dengan mockup ponsel berisi undangan. Mirip landing page jasa undangan online atau e-invitation.">
+<meta name="description" content="Undangan pernikahan digital mulai Rp39 ribu: undangan website, video, dan gambar. Nama tamu otomatis, RSVP, peta, galeri, musik, dan amplop digital. Tema modern dan adat Dayak, Banjar. Pesan lewat WhatsApp.">
+<meta name="theme-color" content="#1238ff">
+<link rel="canonical" href="https://rcaproductions.github.io/undangan-digital/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RCA Productions">
+<meta property="og:title" content="Undangan Pernikahan Digital – RCA Productions">
+<meta property="og:description" content="Undangan pernikahan digital mulai Rp39 ribu: undangan website, video, dan gambar. Nama tamu otomatis, RSVP, peta, galeri, musik, dan amplop digital. Tema modern dan adat Dayak, Banjar. Pesan lewat WhatsApp.">
+<meta property="og:url" content="https://rcaproductions.github.io/undangan-digital/">
+<meta property="og:image" content="https://rcaproductions.github.io/undangan-digital/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Website toko undangan pernikahan digital RCA Productions dengan menu ringkas di ponsel dan katalog bergambar mockup HP: katalog tema undangan website dan video, daftar harga paket, cara pesan, FAQ, dan formulir pesanan yang menyusun pesan WhatsApp. Tampilan anggun biru elektrik dan putih dengan aksen biru muda dengan mockup ponsel berisi undangan. Mirip landing page jasa undangan online atau e-invitation.">
 <link rel="icon" href="logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -37,7 +50,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 .logo{display:flex;align-items:center;gap:10px;font:700 21px "Playfair Display",serif;text-decoration:none}
 .links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
 .links a{text-decoration:none;opacity:.88;font-size:15px}.links a:hover{opacity:1}
-@media(max-width:760px){.links{display:none}nav .wrap{flex-wrap:nowrap;gap:10px}.logo{font-size:17px;gap:8px}.lg{width:40px;height:40px}nav .btn{margin-left:auto;min-height:44px;padding:0 14px;font-size:14px;white-space:nowrap}}
+.menu{display:none}
+@media(max-width:760px){.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--wine);flex-direction:column;gap:0;padding:4px max(5vw,16px) 14px;box-shadow:0 14px 24px #0003}.links a{padding:12px 0;font-size:17px;border-top:1px solid #ffffff26}nav.open .links{display:flex}.menu{display:grid;gap:5px;place-content:center;width:44px;height:44px;flex:none;background:none;border:0;cursor:pointer}.menu span{display:block;width:22px;height:2px;background:#fff;border-radius:2px}nav .wrap{position:relative}nav .wrap{flex-wrap:nowrap;gap:10px}.logo{font-size:17px;gap:8px}.lg{width:40px;height:40px}nav .btn{margin-left:auto;min-height:44px;padding:0 14px;font-size:14px;white-space:nowrap}}
 
 /* hero */
 .hero{background:var(--wine);color:#fff;position:relative;overflow:hidden}
@@ -92,6 +106,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 .sc .ring{width:46%;aspect-ratio:1;border-radius:50%;border:2px solid currentColor;opacity:.75}
 .sc .arch{width:62%;aspect-ratio:3/4;border-radius:50% 50% 8% 8%;border:2px solid currentColor;opacity:.6}
 .sc .cd{display:flex;gap:6%;width:90%}.sc .cd b{flex:1;aspect-ratio:1;border-radius:20%;background:currentColor;opacity:.35}
+.sc.img{padding:0;display:block}.sc.img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .lap{width:56%;align-self:center;flex:none;display:flex;flex-direction:column;align-items:center}
 .lap .scr{width:100%;aspect-ratio:16/10;background:#111;border-radius:6px 6px 0 0;padding:2%}
 .lap .sc{border-radius:3px;flex-direction:row;gap:8%}
@@ -172,6 +187,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a href="#tema">Tema</a><a href="#harga">Harga paket</a><a href="#cara">Cara pesan</a><a href="#faq">FAQ</a>
     </div>
     <a class="btn" href="#pesan">Pesan sekarang</a>
+    <button class="menu" id="menu" type="button" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
@@ -330,6 +346,7 @@ const plans = [
   {id:"Komplit",jenis:"Website",harga:149000,coret:229000,isi:["Undangan website + video","Desain gambar untuk story","Domain nama mempelai","Prioritas pengerjaan"]}
 ];
 
+const SHOTS = {"Mawar Senja":"mawar-senja","Dayak Etnik":"dayak-etnik","Banjar Sasirangan":"banjar-sasirangan"};   // tema yang punya screenshot di folder img
 const DEMO = {"Mawar Senja":"tema/mawar-senja.html?to=Tamu+Undangan","Dayak Etnik":"tema/dayak-etnik.html?to=Tamu+Undangan","Banjar Sasirangan":"tema/banjar-sasirangan.html?to=Tamu+Undangan"};   // tema yang sudah punya halaman demo
 
 const steps = [
@@ -354,16 +371,17 @@ const wa = msg => "https://wa.me/" + WA + (msg ? "?text=" + encodeURIComponent(m
 
 $("feats").innerHTML = feats.map(([t,d,p]) => `<div class="f"><svg viewBox="0 0 40 40" fill="none" stroke="#1238ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg><h3>${t}</h3><p>${d}</p></div>`).join("");
 
+const shot = (slug, k, big) => `<div class="mp${big ? " big" : ""}"><div class="sc img"><img src="img/${slug}-${k}.webp" alt="" loading="lazy" width="360" height="740"></div></div>`;
 const phone = (bg, c, kind, big) => `<div class="mp${big ? " big" : ""}"><div class="sc" style="background:${bg};color:${c}">${
   kind === 1 ? '<div class="ln s"></div><i>Nadia &amp; Raka</i><div class="arch"></div><div class="ln s"></div>'
   : kind === 0 ? '<div class="ring"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div>'
   : '<div class="ln s"></div><div class="cd"><b></b><b></b><b></b></div><div class="ln"></div><div class="ln s"></div>'}</div></div>`;
-const mock = (j, bg, c) => j === "Website" ? phone(bg, c, 0) + phone(bg, c, 1, true) + phone(bg, c, 2)
+const mock = (j, bg, c, n) => SHOTS[n] ? shot(SHOTS[n], 3) + shot(SHOTS[n], 1, true) + shot(SHOTS[n], 2) : j === "Website" ? phone(bg, c, 0) + phone(bg, c, 1, true) + phone(bg, c, 2)
   : j === "Video" ? `<div class="lap"><div class="scr"><div class="sc" style="background:${bg};color:${c}"><i>Nadia &amp; Raka</i><span class="play"></span></div></div><div class="base"></div></div>` + phone(bg, c, 1)
   : `<div class="pc" style="background:${bg};color:${c}"><div class="ln s"></div><i style="font:italic 600 13px 'Playfair Display',serif">Nadia &amp; Raka</i><div class="ln"></div></div><div class="pc" style="background:${bg};color:${c}"><div class="ring"></div><div class="ln s"></div></div>`;
 const drawThemes = f => {
   $("themes").innerHTML = themes.filter(t => f === "semua" || t[1] === f).map(([n,j,bg,c,st]) =>
-    `<div class="t"><div class="stage" style="background-color:${st}" aria-hidden="true">${mock(j, bg, c)}</div>
+    `<div class="t"><div class="stage" style="background-color:${st}" aria-hidden="true">${mock(j, bg, c, n)}</div>
      <h3>${n}</h3><span class="kind">Undangan ${j.toLowerCase()}</span>
      <div class="acts">${DEMO[n] ? `<a href="${DEMO[n]}">Lihat demo</a>` : '<span class="soon">Demo segera hadir</span>'}<button type="button" class="pick" data-n="${n}" data-j="${j}">Pilih tema</button></div></div>`).join("");
 };
@@ -381,6 +399,9 @@ $("faqs").innerHTML = faqs.map(([q,a]) => `<details><summary>${q}</summary><p>${
 $("waText").textContent = WA_SHOW;
 $("fab").href = wa("Halo admin, saya mau tanya tentang undangan digital.");
 $("yr").textContent = new Date().getFullYear();
+const nav = document.querySelector("nav");
+$("menu").addEventListener("click", () => { const o = nav.classList.toggle("open"); $("menu").setAttribute("aria-expanded", o); });
+nav.querySelectorAll(".links a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); $("menu").setAttribute("aria-expanded", "false"); }));
 
 /* form */
 const fillPaket = () => {
